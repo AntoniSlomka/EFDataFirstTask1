@@ -8,5 +8,7 @@ namespace EFDataFirstTask1.Services
 
         Task<CourseDto> GetByIdAsync(int id);
 
+        Task<List<AssignemntDto>> GetCourseAssignemntsById(int id, bool publishedOnly);
+
     }
 }

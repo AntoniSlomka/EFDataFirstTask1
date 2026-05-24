@@ -20,12 +20,14 @@ namespace EFDataFirstTask1.Repository
             {
                 return await _context.Courses
                 .AsNoTracking()
+                .Include(c => c.Assignments)
                 .Where(c => c.IsActive == true)
                 .ToListAsync();
             } else
             {
                 return await _context.Courses
                 .AsNoTracking()
+                .Include(c => c.Assignments)
                 .ToListAsync();
             }
             
@@ -35,6 +37,7 @@ namespace EFDataFirstTask1.Repository
         {
             return await _context.Courses
                 .AsNoTracking()
+                .Include(c => c.Assignments)
                 .Where(c => c.CourseId == id)
                 .FirstOrDefaultAsync();
         }

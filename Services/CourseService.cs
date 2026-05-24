@@ -44,6 +44,41 @@ namespace EFDataFirstTask1.Services
             };
         }
 
+        public async Task<List<AssignemntDto>> GetCourseAssignemntsById(int id, bool publishedOnly)
+        {
+            var c = await _repository.GetByIdAsync(id);
+            if (c == null)
+            {
+                throw new InvalidOperationException($"Course with id {id} doesn't exist");
+            }
+            if (publishedOnly)
+            {
+                return c.Assignments
+                .Where(a => a.IsPublished == true)
+                .Select(a => new AssignemntDto
+                {
+                    AssignmentId = a.AssignmentId,
+                    Title = a.Title,
+                    DueDate = a.DueDate,
+                    MaxPoints = a.MaxPoints,
+                    IsPublished = a.IsPublished,
+                    SubmissionCount = a.Submissions.Count
+                }).ToList();
+            }
+            return c.Assignments
+                .Where(a => a.IsPublished)
+                .Select(a => new AssignemntDto
+                {
+                    AssignmentId = a.AssignmentId,
+                    Title = a.Title,
+                    DueDate = a.DueDate,
+                    MaxPoints = a.MaxPoints,
+                    IsPublished = a.IsPublished,
+                    SubmissionCount = a.Submissions.Count
+                }).ToList();
+
+        }
+
 
     }
 }

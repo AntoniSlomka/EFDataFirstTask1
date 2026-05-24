@@ -18,10 +18,26 @@ namespace EFDataFirstTask1.Controllers
 
 
         [HttpGet]
-        public async Task<ActionResult<List<CourseDto>>> GetAllIsActiveCourses(bool activeOnly)
+        public async Task<ActionResult<List<CourseDto>>> GetAllIsActiveCourses(bool activeOnly = false)
         {
             return Ok(await _courseService.GetAllIsActiveAsync(activeOnly));
-        } 
+        }
+
+        [HttpGet]
+        [Route("{idCourse}/assignments")]
+        public async Task<ActionResult<List<AssignemntDto>>> GetCourseAssignemntsById(int idCourse, bool publishedOnly = false)
+        {
+            try
+            {
+                return Ok(await _courseService.GetCourseAssignemntsById(idCourse, publishedOnly));
+            }
+            catch (InvalidOperationException e)
+            {
+                return NotFound(e.Message);                
+            }
+        }
 
     }
+
+
 }

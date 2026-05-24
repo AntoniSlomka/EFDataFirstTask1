@@ -6,5 +6,7 @@
         {
             return DueDate < now;
         }
+
+        public int SubmissionCount => Submissions.Count;
     }
 }
